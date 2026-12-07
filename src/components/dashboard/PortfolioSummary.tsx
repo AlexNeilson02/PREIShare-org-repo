@@ -1,88 +1,50 @@
-export type HoldingSnapshot = {
+export type PortfolioHolding = {
   id: string
   name: string
   allocationLabel: string
-  valueLabel: string
 }
 
 export type PortfolioSummaryProps = {
   title?: string
-  totalLabel: string
-  holdings?: HoldingSnapshot[]
-  isSampleData?: boolean
+  holdings: PortfolioHolding[]
+  totalLabel?: string
+  emptyMessage?: string
 }
 
-const MOCK_HOLDINGS: HoldingSnapshot[] = [
-  {
-    id: 'h1',
-    name: 'Sample Multifamily Fund A',
-    allocationLabel: '40%',
-    valueLabel: '$120,000',
-  },
-  {
-    id: 'h2',
-    name: 'Sample Industrial Note B',
-    allocationLabel: '35%',
-    valueLabel: '$105,000',
-  },
-  {
-    id: 'h3',
-    name: 'Sample Cash Reserve',
-    allocationLabel: '25%',
-    valueLabel: '$75,000',
-  },
+// Mock placeholder data — not real PREIshare data.
+export const MOCK_PORTFOLIO_HOLDINGS: PortfolioHolding[] = [
+  { id: 'holding-1', name: 'Sample coastal fund', allocationLabel: '42%' },
+  { id: 'holding-2', name: 'Sample multifamily note', allocationLabel: '33%' },
+  { id: 'holding-3', name: 'Sample cash reserve', allocationLabel: '25%' },
 ]
 
 export function PortfolioSummary({
   title = 'Portfolio summary',
+  holdings,
   totalLabel,
-  holdings = MOCK_HOLDINGS,
-  isSampleData = true,
+  emptyMessage = 'No portfolio holdings to show yet.',
 }: PortfolioSummaryProps) {
   return (
-    <section
-      className="portfolio-summary island-shell rounded-2xl p-5"
-      aria-labelledby="portfolio-summary-heading"
-    >
-      <div className="portfolio-summary__header mb-4 flex flex-wrap items-start justify-between gap-3">
-        <h2
-          id="portfolio-summary-heading"
-          className="display-title m-0 text-xl font-bold tracking-tight text-[var(--sea-ink)]"
-        >
-          {title}
-        </h2>
-        {isSampleData ? (
-          <p className="sample-data-banner demo-pill m-0" role="note">
-            Sample data — placeholders only, not live balances
-          </p>
-        ) : null}
-      </div>
-      <p className="portfolio-summary__total mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <span className="portfolio-summary__total-label island-kicker">
-          {isSampleData ? 'Total (sample)' : 'Total'}
-        </span>
-        <span className="portfolio-summary__total-value display-title text-2xl font-bold text-[var(--sea-ink)]">
-          {totalLabel}
-        </span>
-      </p>
-      <ul className="portfolio-summary__list m-0 flex list-none flex-col gap-2 p-0">
-        {holdings.map((item) => (
-          <li
-            key={item.id}
-            className="portfolio-summary__row demo-list-item flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"
-          >
-            <span className="portfolio-summary__name font-semibold text-[var(--sea-ink)]">
-              {item.name}
-            </span>
-            <span className="portfolio-summary__allocation text-sm text-[var(--sea-ink-soft)]">
-              {item.allocationLabel}
-            </span>
-            <span className="portfolio-summary__value font-semibold text-[var(--sea-ink)]">
-              {item.valueLabel}
-            </span>
-          </li>
-        ))}
-      </ul>
+    <section className="island-shell rounded-2xl p-5 sm:p-6">
+      <h2 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">{title}</h2>
+      {totalLabel ? (
+        <p className="m-0 mt-2 text-sm text-[var(--sea-ink-soft)]">{totalLabel}</p>
+      ) : null}
+      {holdings.length === 0 ? (
+        <p className="m-0 mt-4 text-sm text-[var(--sea-ink-soft)]">{emptyMessage}</p>
+      ) : (
+        <ul className="m-0 mt-4 list-none space-y-3 p-0">
+          {holdings.map((holding) => (
+            <li
+              key={holding.id}
+              className="flex items-center justify-between gap-3 border-b border-[var(--line)] pb-3 last:border-b-0 last:pb-0"
+            >
+              <span className="font-semibold text-[var(--sea-ink)]">{holding.name}</span>
+              <span className="text-sm text-[var(--sea-ink-soft)]">{holding.allocationLabel}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   )
 }

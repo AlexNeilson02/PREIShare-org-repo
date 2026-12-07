@@ -1,37 +1,55 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { MetricCard } from '../../components/dashboard/MetricCard'
 import { PortfolioSummary } from '../../components/dashboard/PortfolioSummary'
 import { RecentActivity } from '../../components/dashboard/RecentActivity'
-import { StatsCard } from '../../components/dashboard/StatsCard'
 
-export const Route = createFileRoute('/dashboard/')({ component: DashboardHomePage })
+// Shell demo data to be replaced by loaders in a later sprint.
+const demoMetrics = [
+  {
+    label: 'Portfolio value',
+    value: '—',
+    hint: 'This figure appears once portfolio data is connected.',
+  },
+  {
+    label: 'Active investments',
+    value: '—',
+    hint: 'This figure appears once holdings data is connected.',
+  },
+  {
+    label: 'Distributions (YTD)',
+    value: '—',
+    hint: 'This figure appears once distribution data is connected.',
+  },
+]
 
-const TOTAL_PORTFOLIO_VALUE = '$300,000'
+export const Route = createFileRoute('/dashboard/')({ component: DashboardHome })
 
-function DashboardHomePage() {
+function DashboardHome() {
   return (
-    <section className="flex flex-col gap-6">
-      <p className="demo-alert m-0" role="note">
-        Demo view — all figures are placeholders
-      </p>
-
-      <div className="dash-card-grid grid grid-cols-1 gap-4 md:grid-cols-3">
-        <StatsCard
-          label="Total portfolio value"
-          value={TOTAL_PORTFOLIO_VALUE}
-          hint="Sample total"
+    <>
+      <section
+        aria-label="Key metrics"
+        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {demoMetrics.map((metric) => (
+          <MetricCard
+            key={metric.label}
+            label={metric.label}
+            value={metric.value}
+            hint={metric.hint}
+          />
+        ))}
+      </section>
+      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+        <PortfolioSummary
+          holdings={[]}
+          emptyMessage="Your holdings will appear here once your portfolio is connected."
         />
-        <StatsCard label="Open deals" value="3" hint="Sample count" />
-        <StatsCard
-          label="Contributions YTD"
-          value="$24,000"
-          hint="Sample YTD"
+        <RecentActivity
+          items={[]}
+          emptyMessage="Recent activity will appear here once account events are connected."
         />
       </div>
-
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <PortfolioSummary totalLabel={TOTAL_PORTFOLIO_VALUE} />
-        <RecentActivity />
-      </div>
-    </section>
+    </>
   )
 }
