@@ -1,1 +1,1 @@
-export { createServerSupabaseClient, createSupabaseServerClient, createSupabaseServiceRoleClient } from '../supabase.server'
+export { createServerSupabaseClient, createSupabaseServerClient, createSupabaseServiceRoleClient } from '../supabase.server.ts'

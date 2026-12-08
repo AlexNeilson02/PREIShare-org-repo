@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { savedRowBelongsToUser } from './saved-row-belongs-to-user.ts'
+import { savedRowBelongsToUser } from './saved-properties.ts'
 
 describe('savedRowBelongsToUser', () => {
   it('same investor owns the saved row', () => {

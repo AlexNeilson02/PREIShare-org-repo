@@ -6,7 +6,7 @@
 - Then run the test script named in `package.json`: `npm test` (`node --test src/**/*.test.ts`).
 - Those scripts are already what `.github/workflows/pr-ci.yml` runs (install, typecheck, build, lint, test).
 - Do not add a second GitHub Actions workflow. Do not add a file under `.github/workflows`. Do not edit `pr-ci.yml`.
-- Automated ownership cases live in `src/server/saved-properties.test.ts` and call the real `savedRowBelongsToUser` (same function `src/server/saved-properties.ts` re-exports and uses).
+- Automated ownership cases live in `src/server/saved-properties.test.ts` and import `savedRowBelongsToUser` from `./saved-properties` (the server module that re-exports it).
 
 ## Two-investor thought experiment (Row Level Security)
 

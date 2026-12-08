@@ -13,8 +13,8 @@
 import { createServerFn } from '@tanstack/react-start'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { SavedProperty, SavedPropertyListing } from '../types'
-import { createSupabaseServerClient } from '../lib/supabase/server'
-import { savedRowBelongsToUser } from './saved-row-belongs-to-user'
+import { createSupabaseServerClient } from '../lib/supabase/server.ts'
+import { savedRowBelongsToUser } from './saved-row-belongs-to-user.ts'
 
 export { savedRowBelongsToUser }
 
