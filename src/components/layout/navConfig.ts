@@ -29,6 +29,11 @@ export const dashboardNavItems = [
     path: '/dashboard/profile',
     title: 'Your profile',
   },
+  {
+    label: 'Saved',
+    path: '/saved',
+    title: 'Saved properties',
+  },
 ] as const satisfies readonly NavItem[]
 
 function normalizePathname(pathname: string): string {
