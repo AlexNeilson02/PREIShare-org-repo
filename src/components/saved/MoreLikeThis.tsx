@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { createServerFn } from '@tanstack/react-start'
+import { searchPropertiesByText } from '../../lib/property-search'
 import type { SavedProperty } from '../../types/saved-property'
 
 type SimilarListing = {
@@ -12,16 +14,27 @@ type MoreLikeThisProps = {
 
 const MAX_SIMILAR = 3
 
-function queryFromSaved(saved: SavedProperty): string {
-  return [saved.listing.title, saved.listing.description, saved.listing.location]
-    .filter((part): part is string => typeof part === 'string' && part.trim().length > 0)
-    .map((part) => part.trim())
-    .join('\n\n')
-}
+const loadSimilarListings = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => input)
+  .handler(async ({ data }): Promise<SimilarListing[]> => {
+    const propertyId =
+      typeof data === 'object' &&
+      data !== null &&
+      'propertyId' in data &&
+      typeof (data as { propertyId?: unknown }).propertyId === 'string'
+        ? (data as { propertyId: string }).propertyId.trim()
+        : ''
+    if (!propertyId) return []
+
+    const matches = await searchPropertiesByText(propertyId, MAX_SIMILAR + 2)
+    return matches
+      .filter((row) => row.id !== propertyId)
+      .slice(0, MAX_SIMILAR)
+      .map((row) => ({ id: row.id, title: row.title }))
+  })
 
 export function MoreLikeThis({ saved }: MoreLikeThisProps) {
   const propertyId = saved.property_id
-  const query = queryFromSaved(saved)
   const [items, setItems] = useState<SimilarListing[]>([])
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
 
@@ -29,7 +42,7 @@ export function MoreLikeThis({ saved }: MoreLikeThisProps) {
     let ignore = false
 
     async function loadSimilar() {
-      if (!propertyId || !query) {
+      if (!propertyId) {
         if (!ignore) {
           setItems([])
           setStatus('ready')
@@ -38,26 +51,7 @@ export function MoreLikeThis({ saved }: MoreLikeThisProps) {
       }
 
       try {
-        // Same server placement as src/routes/search.tsx: the helper
-        // searchPropertiesByText in src/lib/property-search.ts cannot run here.
-        const res = await fetch('/api/properties/search', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ query }),
-        })
-        const data = (await res.json()) as {
-          error?: string
-          results?: SimilarListing[]
-        }
-        if (!res.ok) {
-          throw new Error(data.error || 'Search failed')
-        }
-
-        const matches = Array.isArray(data.results) ? data.results : []
-        const others = matches
-          .filter((row) => row.id !== propertyId)
-          .slice(0, MAX_SIMILAR)
-
+        const others = await loadSimilarListings({ data: { propertyId } })
         if (!ignore) {
           setItems(others)
           setStatus('ready')
@@ -74,7 +68,7 @@ export function MoreLikeThis({ saved }: MoreLikeThisProps) {
     return () => {
       ignore = true
     }
-  }, [propertyId, query])
+  }, [propertyId])
 
   if (status === 'loading') {
     return (
