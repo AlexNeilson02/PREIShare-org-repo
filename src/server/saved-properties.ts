@@ -14,17 +14,9 @@ import { createServerFn } from '@tanstack/react-start'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { SavedProperty, SavedPropertyListing } from '../types'
 import { createSupabaseServerClient } from '../lib/supabase/server'
+import { savedRowBelongsToUser } from './saved-row-belongs-to-user'
 
-export function savedRowBelongsToUser(
-  rowUserId: string | null | undefined,
-  sessionUserId: string | null | undefined,
-): boolean {
-  if (typeof rowUserId !== 'string' || rowUserId.length === 0) return false
-  if (typeof sessionUserId !== 'string' || sessionUserId.length === 0) {
-    return false
-  }
-  return rowUserId === sessionUserId
-}
+export { savedRowBelongsToUser }
 
 type SavedRow = {
   id: string
