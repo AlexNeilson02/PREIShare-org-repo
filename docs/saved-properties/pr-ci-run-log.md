@@ -49,7 +49,7 @@ No earlier failure.
 ## Log commit after the green feature run
 Pushing this file starts another pr-ci run. Do not pretend this log commit is the feature SHA above.
 
-- Log commit SHA: pending until this file is committed
+- Log commit SHA: 5e5ee1eba2868b8f5bbf37d0d2dda8cf0f3a35ba
 - Newest quality run after the log push: pending until that run finishes
 - Newest quality result: passed
 
